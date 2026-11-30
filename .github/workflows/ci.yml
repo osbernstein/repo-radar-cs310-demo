@@ -1,18 +1,29 @@
 name: CI
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        run: [1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@v4
+      
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pytest -r requirements.txt
-      - run: python -m pytest --junitxml=results.xml
-      - uses: actions/upload-artifact@v4
+          
+      - name: Install dependencies
+        run: pip install pytest -r requirements.txt
+        
+      - name: Run tests
+        run: python -m pytest --junitxml=results.xml
+        
+      - name: Upload test results
+        uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: test-results-${{ github.run_attempt }} # one file per attempt
+          name: test-results-${{ matrix.run }}-${{ github.run_attempt }} # one file per attempt
           path: results.xml
