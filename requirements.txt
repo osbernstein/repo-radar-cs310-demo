@@ -2,3 +2,4 @@ requests==2.19.0
 flask==0.12.2
 jinja2==2.10
 pyyaml==5.3
+pywin32==306; sys_platform == "win32"
