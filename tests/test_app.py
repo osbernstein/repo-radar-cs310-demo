@@ -10,11 +10,6 @@ import app
 def test_add():
     assert app.add(2, 3) == 5
 
-
-def test_flaky():
-    # Fails about half the time on purpose, for the flaky-test demo.
-    assert random.random() < 0.5
-
 def test_basic_ops():
     assert app.add(2, 3) == 5
     assert app.subtract(5, 3) == 2
