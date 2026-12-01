@@ -34,7 +34,7 @@ def sqrt(x):
 
 def ln(x):
     if x <= 0:
-        raise ValueError("ERROR: ln is only defined for x > 0")
+        raise ValueError("ln needs x > 0")
     return math.log(x)
 
 
