@@ -1,4 +1,4 @@
-"""Simple calculator"""
+"""Simple calculator: basic math helpers."""
 import math
 
 
