@@ -28,7 +28,7 @@ def power(base, exp):
 
 def sqrt(x):
     if x < 0:
-        raise ValueError("ERROR: cannot take sqrt of a negative number")
+        raise ValueError("sqrt needs a non-negative number")
     return math.sqrt(x)
 
 
