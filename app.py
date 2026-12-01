@@ -38,5 +38,7 @@ def ln(x):
 
 def log(x, base=10):
     if x <= 0:
-        raise ValueError("ERROR: log is only defined for x > 0")
+        raise ValueError("log is only defined for x > 0")
+    if base <= 0 or base == 1:
+        raise ValueError("log base must be > 0 and not 1")
     return math.log(x, base)
