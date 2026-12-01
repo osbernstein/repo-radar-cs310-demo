@@ -16,11 +16,13 @@ def multiply(a, b):
 
 def divide(a, b):
     if b == 0:
-        raise ValueError("ERROR: cannot divide by zero")
+        raise ValueError("division by zero is not allowed")
     return a / b
 
 
 def power(base, exp):
+    if base == 0 and exp < 0:
+        raise ValueError("0 cannot be raised to a negative power")
     return base ** exp
 
 
