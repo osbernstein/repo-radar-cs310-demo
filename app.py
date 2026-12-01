@@ -43,3 +43,6 @@ def log(x, base=10):
     if x <= 0:
         raise ValueError("ERROR: log is only defined for x > 0")
     return math.log(x, base)
+
+def cube_root(x):
+    return power(x, 1 / 3)
